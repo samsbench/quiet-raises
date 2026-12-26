@@ -36,7 +36,7 @@ DATA, CACHE = HERE / "data", HERE / "cache"
 # Default = the maintainer's declared UA (public business contact). Anyone else running this sets their own:
 # SEC_USER_AGENT="yourname you@example.com" python3 build_list.py   (the SEC answers 403 to a UA without an email)
 UA = {"User-Agent": __import__("os").environ.get("SEC_USER_AGENT", "samsbench research sam@samsbench.com")}
-PACK_URL = "https://samsbench.com/formd-pack/?via=gh-free"
+PACK_URL = "https://samsbench.com/formd-pack/?via=quiet-raises"
 DELAY = 14            # the list runs 14 days behind the filing date
 WINDOW = 30           # list.csv / list.md show the last 30 filing days that have been published
 EDGAR_GAP = 0.25      # seconds between SEC requests (~4/s)
@@ -318,8 +318,9 @@ def write_md(rows, today, days_published):
                      f"{r['industry']} | {r['state']} | [EDGAR]({r['sec_filing_url']}) |")
     lines += ["", "Columns, filters and method: see README.md. To have a company removed from this list, open an issue or "
               "email sam@samsbench.com (the filing itself stays public on EDGAR).", "",
-              f"Newer filings (no {DELAY}-day delay), each matched to the company's website, with a per-company press check, "
-              f"are a paid CSV ($149 one-time): {PACK_URL}", ""]
+              f"Need raises under {DELAY} days old? The $149 one-time Fresh Form D Pack delivers <{DELAY}-day unannounced raises "
+              f"with matched websites, verified public contacts (no personal emails), a per-company press check, and an instant "
+              f"5-row sample CSV download: {PACK_URL}", ""]
     (DATA / "list.md").write_text("\n".join(lines), encoding="utf-8")
 
 

@@ -54,4 +54,4 @@ Source: SEC EDGAR Form D filings (public record). "No funding news" means an aut
 
 Columns, filters and method: see README.md. To have a company removed from this list, open an issue or email sam@samsbench.com (the filing itself stays public on EDGAR).
 
-Newer filings (no 14-day delay), each matched to the company's website, with a per-company press check, are a paid CSV ($149 one-time): https://samsbench.com/formd-pack/?via=gh-free
+Need raises under 14 days old? The $149 one-time Fresh Form D Pack delivers <14-day unannounced raises with matched websites, verified public contacts (no personal emails), a per-company press check, and an instant 5-row sample CSV download: https://samsbench.com/formd-pack/?via=quiet-raises

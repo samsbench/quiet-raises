@@ -8,6 +8,8 @@ where an automated news search found no funding news yet. The script that builds
 
 The list runs **14 days behind** the SEC filing date. A filing from Dec 10 shows up here on Dec 24.
 
+> **Need raises under 14 days old?** This free repo lags 14 days and includes public filing fields only. The **$149 one-time Fresh Form D Pack** delivers **<14-day unannounced raises** matched to each company's real brand and website, **verified public contacts** (no personal email addresses), and a per-company press check — plus an **instant 5-row sample CSV download** right on the page so you can inspect all 21 columns before buying: **[samsbench.com/formd-pack](https://samsbench.com/formd-pack/?via=quiet-raises)**
+
 ## What is in each row
 
 | Column | What it is | Where it comes from |
@@ -71,10 +73,12 @@ working files to `cache/` (not committed).
 
 ## Why 14 days
 
-I also sell a paid version: the newest filings with no delay, each matched to the company's real brand and website,
-the people listed on the filing, the company's own public contact, and a per-company press check (what was searched,
-when). $149 one-time, CSV: [samsbench.com/formd-pack](https://samsbench.com/formd-pack/?via=gh-free). This list stays
-free and stays 14 days behind.
+This free repo stays 14 days behind the SEC filing date and carries public filing fields only. If you need fresh leads
+before announcements hit the press, the paid **$149 one-time Fresh Form D Pack** delivers **<14-day unannounced raises**
+with no delay, each matched to the company's real brand and website, the people listed on the filing, **verified public
+contacts** (no personal emails), and a per-company press check (what was searched and when). You can grab an **instant
+5-row sample CSV download** (all 21 columns) right on the page before buying:
+**[samsbench.com/formd-pack](https://samsbench.com/formd-pack/?via=quiet-raises)**.
 
 ## Removal
 
