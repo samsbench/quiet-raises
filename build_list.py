@@ -28,17 +28,18 @@ generated from the Form D itself or database pages (Tracxn, Dealroom "files for"
 ignored. It is a name search: a company that announced under a different brand name passes. A failed news request
 leaves the row out of that run (it is retried on the next run).
 """
-import argparse, csv, datetime as dt, email.utils, json, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
+import argparse, csv, datetime as dt, email.utils, http.client, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 
 HERE = pathlib.Path(__file__).resolve().parent
 DATA, CACHE = HERE / "data", HERE / "cache"
 # Default = the maintainer's declared UA (public business contact). Anyone else running this sets their own:
 # SEC_USER_AGENT="yourname you@example.com" python3 build_list.py   (the SEC answers 403 to a UA without an email)
-UA = {"User-Agent": __import__("os").environ.get("SEC_USER_AGENT", "samsbench research sam@samsbench.com")}
+UA = {"User-Agent": os.environ.get("SEC_USER_AGENT", "samsbench research sam@samsbench.com")}
 PACK_URL = "https://samsbench.com/formd-pack/?via=quiet-raises"
 DELAY = 14            # the list runs 14 days behind the filing date
 WINDOW = 30           # list.csv / list.md show the last 30 filing days that have been published
+CACHE_TTL_DAYS = 90   # prune edgar.json cache entries older than 90 days to prevent unbounded growth
 EDGAR_GAP = 0.25      # seconds between SEC requests (~4/s)
 NEWS_GAP = 2.0        # seconds between Google News requests
 MIN_SOLD, MAX_SOLD = 1_000_000, 20_000_000
@@ -89,29 +90,78 @@ def get(url, kind="sec", tries=3):
     for i in range(tries):
         _wait(kind, EDGAR_GAP if kind == "sec" else NEWS_GAP)
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read()
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25) as resp:
+                return resp.read()
         except urllib.error.HTTPError as e:
-            if e.code == 429 or e.code >= 500:
-                time.sleep(5 * (i + 1))
-                if i < tries - 1:
-                    continue
+            if (e.code == 429 or e.code >= 500) and i < tries - 1:
+                retry_after = e.headers.get("Retry-After") if e.headers else None
+                delay = 5 * (i + 1)
+                if retry_after and retry_after.strip().isdigit():
+                    delay = min(30.0, max(1.0, float(retry_after.strip())))
+                time.sleep(delay)
+                continue
             raise
-        except (urllib.error.URLError, TimeoutError):
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.HTTPException):
             if i == tries - 1:
                 raise
             time.sleep(3 * (i + 1))
 
 
-def load_cache():
+def load_cache(today_iso=None):
     p = CACHE / "edgar.json"
-    return json.loads(p.read_text()) if p.exists() else {"candidates": {}, "rejected": {}, "public": {}}
+    c = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {"candidates": {}, "rejected": {}, "public": {}}
+    c.setdefault("candidates", {})
+    c.setdefault("rejected", {})
+    c.setdefault("public", {})
+    rej_day = c.setdefault("_rej_day", {})
+    pub_day = c.setdefault("_pub_day", {})
+    if today_iso:
+        for k in c["rejected"]:
+            rej_day.setdefault(k, today_iso)
+        for k in c["public"]:
+            pub_day.setdefault(k, today_iso)
+    return c
+
+
+def prune_cache(c, today, ttl_days=CACHE_TTL_DAYS):
+    """Drop edgar.json cache entries older than ttl_days so cache never grows unbounded."""
+    cutoff = (today - dt.timedelta(days=ttl_days)).isoformat()
+    cands = c.get("candidates", {})
+    for adsh in [k for k, v in cands.items() if (v.get("file_date") or "") < cutoff]:
+        cands.pop(adsh, None)
+    rej = c.get("rejected", {})
+    rej_day = c.setdefault("_rej_day", {})
+    for adsh in [k for k in rej if (rej_day.get(k) or "") < cutoff]:
+        rej.pop(adsh, None)
+        rej_day.pop(adsh, None)
+    for adsh in [k for k in rej_day if k not in rej]:
+        rej_day.pop(adsh, None)
+    pub = c.get("public", {})
+    pub_day = c.setdefault("_pub_day", {})
+    for cik in [k for k in pub if (pub_day.get(k) or "") < cutoff]:
+        pub.pop(cik, None)
+        pub_day.pop(cik, None)
+    for cik in [k for k in pub_day if k not in pub]:
+        pub_day.pop(cik, None)
+
+
+def _atomic_write_text(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    try:
+        tmp.write_text(text, encoding="utf-8")
+        tmp.replace(path)
+    except BaseException:
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
 
 
 def save_cache(c):
     CACHE.mkdir(exist_ok=True)
-    tmp = CACHE / "edgar.json.tmp"
-    tmp.write_text(json.dumps(c, separators=(",", ":")))
-    tmp.replace(CACHE / "edgar.json")
+    _atomic_write_text(CACHE / "edgar.json", json.dumps(c, separators=(",", ":")))
 
 
 def index_hits(day):
@@ -170,11 +220,13 @@ def parse_filing(cik, adsh):
             "sec_url": f"https://www.sec.gov/Archives/edgar/data/{cik}/{adsh.replace('-', '')}/xslFormDX01/primary_doc.xml"}, ""
 
 
-def is_public(cik, cache):
+def is_public(cik, cache, seen_day=None):
     """True when data.sec.gov lists a ticker or exchange for the CIK (a listed company, not a startup)."""
     if cik not in cache["public"]:
         sub = json.loads(get(f"https://data.sec.gov/submissions/CIK{int(cik):010d}.json"))
         cache["public"][cik] = bool(sub.get("tickers") or sub.get("exchanges"))
+        if seen_day:
+            cache.setdefault("_pub_day", {})[cik] = seen_day
     return cache["public"][cik]
 
 
@@ -251,6 +303,7 @@ def candidates_for_day(day, cache, stats):
                 cache["candidates"][adsh] = row
             else:
                 cache["rejected"][adsh] = r
+                cache.setdefault("_rej_day", {})[adsh] = s.get("file_date") or day
         if r:
             key = r.split(":")[0]
             stats[key] = stats.get(key, 0) + 1
@@ -265,7 +318,7 @@ def candidates_for_day(day, cache, stats):
             except ValueError:
                 pass
         try:
-            if is_public(cik, cache):
+            if is_public(cik, cache, seen_day=row.get("file_date") or day):
                 stats["public company"] = stats.get("public company", 0) + 1
                 continue
         except Exception as e:
@@ -277,16 +330,26 @@ def candidates_for_day(day, cache, stats):
 
 
 def read_csv(p, cols):
-    return list(csv.DictReader(open(p, newline="", encoding="utf-8"))) if p.exists() else []
+    if not p.exists():
+        return []
+    with open(p, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
 
 
 def write_csv(p, cols, rows):
-    tmp = p.with_suffix(p.suffix + ".tmp")
-    with open(tmp, "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
-        w.writeheader()
-        w.writerows(rows)
-    tmp.replace(p)
+    tmp = p.with_name(f"{p.name}.{os.getpid()}.tmp")
+    try:
+        with open(tmp, "w", newline="", encoding="utf-8") as f:
+            w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n", extrasaction="ignore")
+            w.writeheader()
+            w.writerows(rows)
+        tmp.replace(p)
+    except BaseException:
+        try:
+            tmp.unlink(missing_ok=True)
+        except OSError:
+            pass
+        raise
 
 
 def money(v):
@@ -321,7 +384,7 @@ def write_md(rows, today, days_published):
               f"Need raises under {DELAY} days old? The $149 one-time Fresh Form D Pack delivers <{DELAY}-day unannounced raises "
               f"with matched websites, verified public contacts (no personal emails), a per-company press check, and an instant "
               f"5-row sample CSV download: {PACK_URL}", ""]
-    (DATA / "list.md").write_text("\n".join(lines), encoding="utf-8")
+    _atomic_write_text(DATA / "list.md", "\n".join(lines))
 
 
 def main():
@@ -343,11 +406,13 @@ def main():
     gone = lambda url: url in removed or (re.search(r"/data/(\d+)/", url) or [None, None])[1] in removed
     published = [r for r in published if not gone(r["sec_filing_url"])]
     have = {r["sec_filing_url"] for r in published} | {r.get("sec_filing_url", "") for r in excluded}
-    cache = load_cache()
+    cache = load_cache(today.isoformat())
+    prune_cache(cache, today)
     report = {"today": today.isoformat(), "days": {}}
     for day in days:
         stats = {}
         cands = candidates_for_day(day, cache, stats)
+        prune_cache(cache, today)
         save_cache(cache)
         new, dropped, retry = [], [], []
         for row in cands:
@@ -382,7 +447,7 @@ def main():
     if pub_days:
         write_md(rows, today.isoformat(), pub_days)
     report["list_rows"] = len(rows)
-    (CACHE / "last_run.json").write_text(json.dumps(report, indent=1))
+    _atomic_write_text(CACHE / "last_run.json", json.dumps(report, indent=1))
     print(f"list.csv: {len(rows)} rows, filing days {pub_days[0] if pub_days else '-'} .. {pub_days[-1] if pub_days else '-'}")
 
 

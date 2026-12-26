@@ -1,6 +1,6 @@
 # Quiet Raises: US Form D filings with no funding news yet
 
-Updated 2026-12-25 (UTC). Filings from 2026-12-04 to 2026-12-11, 45 companies. Published 14 days after the filing date.
+Updated 2026-12-26 (UTC). Filings from 2026-12-04 to 2026-12-11, 45 companies. Published 14 days after the filing date.
 
 Source: SEC EDGAR Form D filings (public record). "No funding news" means an automated Google News search for the company's filed name found no funding headline on the check date. It can miss announcements made under a brand name. Not investment advice. Not affiliated with the SEC.
 
