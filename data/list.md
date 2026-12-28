@@ -1,11 +1,12 @@
 # Quiet Raises: US Form D filings with no funding news yet
 
-Updated 2026-12-26 (UTC). Filings from 2026-12-04 to 2026-12-11, 45 companies. Published 14 days after the filing date.
+Updated 2026-12-28 (UTC). Filings from 2026-12-04 to 2026-12-14, 46 companies. Published 14 days after the filing date.
 
 Source: SEC EDGAR Form D filings (public record). "No funding news" means an automated Google News search for the company's filed name found no funding headline on the check date. It can miss announcements made under a brand name. Not investment advice. Not affiliated with the SEC.
 
 | Filed | Company (as filed) | Sold | Offering | Industry | State | SEC filing |
 |---|---|---:|---:|---|---|---|
+| 2026-12-14 | Sportiv, Inc. | $4.72M | $4.72M | Other | NY | [EDGAR](https://www.sec.gov/Archives/edgar/data/2168584/000216858426000002/xslFormDX01/primary_doc.xml) |
 | 2026-12-11 | MediView XR, Inc. | $13.00M | $60.00M | Other Technology | OH | [EDGAR](https://www.sec.gov/Archives/edgar/data/1983420/000198342026000004/xslFormDX01/primary_doc.xml) |
 | 2026-12-11 | Onfleet, Inc. | $6.50M | $6.75M | Other Technology | CA | [EDGAR](https://www.sec.gov/Archives/edgar/data/1690616/000169061626000003/xslFormDX01/primary_doc.xml) |
 | 2026-12-11 | What's The MOOV, Inc. | $2.00M | $2.00M | Other Technology | NY | [EDGAR](https://www.sec.gov/Archives/edgar/data/2169836/000118518526005964/xslFormDX01/primary_doc.xml) |
