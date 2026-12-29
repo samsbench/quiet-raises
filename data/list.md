@@ -1,11 +1,18 @@
 # Quiet Raises: US Form D filings with no funding news yet
 
-Updated 2026-12-28 (UTC). Filings from 2026-12-04 to 2026-12-14, 46 companies. Published 14 days after the filing date.
+Updated 2026-12-29 (UTC). Filings from 2026-12-04 to 2026-12-15, 53 companies. Published 14 days after the filing date.
 
 Source: SEC EDGAR Form D filings (public record). "No funding news" means an automated Google News search for the company's filed name found no funding headline on the check date. It can miss announcements made under a brand name. Not investment advice. Not affiliated with the SEC.
 
 | Filed | Company (as filed) | Sold | Offering | Industry | State | SEC filing |
 |---|---|---:|---:|---|---|---|
+| 2026-12-15 | Arrive Accounting, Inc. | $8.78M | indefinite | Business Services | FL | [EDGAR](https://www.sec.gov/Archives/edgar/data/2167472/000216747226000002/xslFormDX01/primary_doc.xml) |
+| 2026-12-15 | Aseko, Inc. | $5.03M | $6.00M | Other Technology | GA | [EDGAR](https://www.sec.gov/Archives/edgar/data/1369701/000136970126000007/xslFormDX01/primary_doc.xml) |
+| 2026-12-15 | Margaux New York, Inc. | $5.02M | $10.00M | Retailing | NY | [EDGAR](https://www.sec.gov/Archives/edgar/data/1670989/000167098926000005/xslFormDX01/primary_doc.xml) |
+| 2026-12-15 | Soar Health Inc. | $5.00M | $5.00M | Other Health Care | CO | [EDGAR](https://www.sec.gov/Archives/edgar/data/1839365/000183936526000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-15 | Bolton Septic Parent, Inc. | $2.00M | $2.00M | Other | MI | [EDGAR](https://www.sec.gov/Archives/edgar/data/2170027/000217002726000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-15 | Aunt Flow Corp. | $1.06M | $5.00M | Other | OH | [EDGAR](https://www.sec.gov/Archives/edgar/data/1747282/000174728226000004/xslFormDX01/primary_doc.xml) |
+| 2026-12-15 | General Oncology, Inc. | $1.00M | $30.00M | Pharmaceuticals | MA | [EDGAR](https://www.sec.gov/Archives/edgar/data/1658021/000165802126000008/xslFormDX01/primary_doc.xml) |
 | 2026-12-14 | Sportiv, Inc. | $4.72M | $4.72M | Other | NY | [EDGAR](https://www.sec.gov/Archives/edgar/data/2168584/000216858426000002/xslFormDX01/primary_doc.xml) |
 | 2026-12-11 | MediView XR, Inc. | $13.00M | $60.00M | Other Technology | OH | [EDGAR](https://www.sec.gov/Archives/edgar/data/1983420/000198342026000004/xslFormDX01/primary_doc.xml) |
 | 2026-12-11 | Onfleet, Inc. | $6.50M | $6.75M | Other Technology | CA | [EDGAR](https://www.sec.gov/Archives/edgar/data/1690616/000169061626000003/xslFormDX01/primary_doc.xml) |
