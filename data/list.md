@@ -1,11 +1,18 @@
 # Quiet Raises: US Form D filings with no funding news yet
 
-Updated 2026-12-29 (UTC). Filings from 2026-12-04 to 2026-12-15, 53 companies. Published 14 days after the filing date.
+Updated 2026-12-30 (UTC). Filings from 2026-12-04 to 2026-12-16, 60 companies. Published 14 days after the filing date.
 
 Source: SEC EDGAR Form D filings (public record). "No funding news" means an automated Google News search for the company's filed name found no funding headline on the check date. It can miss announcements made under a brand name. Not investment advice. Not affiliated with the SEC.
 
 | Filed | Company (as filed) | Sold | Offering | Industry | State | SEC filing |
 |---|---|---:|---:|---|---|---|
+| 2026-12-16 | M ARTHUR GENSLER JR & ASSOCIATES INC | $11.80M | $11.80M | Other | CA | [EDGAR](https://www.sec.gov/Archives/edgar/data/821182/000082118226000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-16 | Petfive Brands Global Holding Inc. | $10.00M | $10.00M | Other | FL | [EDGAR](https://www.sec.gov/Archives/edgar/data/2014531/000201453126000004/xslFormDX01/primary_doc.xml) |
+| 2026-12-16 | Klothea Bio, Inc. | $9.92M | $58.92M | Other Health Care | FL | [EDGAR](https://www.sec.gov/Archives/edgar/data/2042705/000204270526000008/xslFormDX01/primary_doc.xml) |
+| 2026-12-16 | Acclaim Software, Inc. | $7.38M | $7.83M | Other Technology | TX | [EDGAR](https://www.sec.gov/Archives/edgar/data/2165715/000216571526000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-16 | SOVRA AI, Inc. | $6.11M | $6.11M | Other Technology | TX | [EDGAR](https://www.sec.gov/Archives/edgar/data/2170726/000217072626000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-16 | Parcel Systems Inc. | $6.00M | $8.00M | Other Technology | MA | [EDGAR](https://www.sec.gov/Archives/edgar/data/2023614/000202361426000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-16 | Beckley Clinical, P.B.C. | $2.00M | $2.00M | Other Health Care | NH | [EDGAR](https://www.sec.gov/Archives/edgar/data/2134887/000213488726000003/xslFormDX01/primary_doc.xml) |
 | 2026-12-15 | Arrive Accounting, Inc. | $8.78M | indefinite | Business Services | FL | [EDGAR](https://www.sec.gov/Archives/edgar/data/2167472/000216747226000002/xslFormDX01/primary_doc.xml) |
 | 2026-12-15 | Aseko, Inc. | $5.03M | $6.00M | Other Technology | GA | [EDGAR](https://www.sec.gov/Archives/edgar/data/1369701/000136970126000007/xslFormDX01/primary_doc.xml) |
 | 2026-12-15 | Margaux New York, Inc. | $5.02M | $10.00M | Retailing | NY | [EDGAR](https://www.sec.gov/Archives/edgar/data/1670989/000167098926000005/xslFormDX01/primary_doc.xml) |
