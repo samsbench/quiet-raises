@@ -1,11 +1,17 @@
 # Quiet Raises: US Form D filings with no funding news yet
 
-Updated 2026-12-30 (UTC). Filings from 2026-12-04 to 2026-12-16, 60 companies. Published 14 days after the filing date.
+Updated 2026-12-31 (UTC). Filings from 2026-12-04 to 2026-12-17, 66 companies. Published 14 days after the filing date.
 
 Source: SEC EDGAR Form D filings (public record). "No funding news" means an automated Google News search for the company's filed name found no funding headline on the check date. It can miss announcements made under a brand name. Not investment advice. Not affiliated with the SEC.
 
 | Filed | Company (as filed) | Sold | Offering | Industry | State | SEC filing |
 |---|---|---:|---:|---|---|---|
+| 2026-12-17 | Hello Soju Inc. | $5.00M | $5.00M | Other | CA | [EDGAR](https://www.sec.gov/Archives/edgar/data/2041443/000119312526501066/xslFormDX01/primary_doc.xml) |
+| 2026-12-17 | DealerCopilot.ai, Inc. | $5.00M | $5.15M | Other Technology | SC | [EDGAR](https://www.sec.gov/Archives/edgar/data/2170244/000217024426000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-17 | Table Labs Inc. | $4.87M | $7.27M | Other | NY | [EDGAR](https://www.sec.gov/Archives/edgar/data/2157174/000123191926001734/xslFormDX01/primary_doc.xml) |
+| 2026-12-17 | Nowcasting.ai Inc. | $4.50M | $4.50M | Computers | CA | [EDGAR](https://www.sec.gov/Archives/edgar/data/2075652/000207565226000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-17 | Trulogik Inc. | $2.25M | $3.50M | Other Technology | MD | [EDGAR](https://www.sec.gov/Archives/edgar/data/2170440/000217044026000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-17 | Power Elements, Inc. | $2.00M | $10.50M | Other | TX | [EDGAR](https://www.sec.gov/Archives/edgar/data/2163246/000216324626000002/xslFormDX01/primary_doc.xml) |
 | 2026-12-16 | M ARTHUR GENSLER JR & ASSOCIATES INC | $11.80M | $11.80M | Other | CA | [EDGAR](https://www.sec.gov/Archives/edgar/data/821182/000082118226000001/xslFormDX01/primary_doc.xml) |
 | 2026-12-16 | Petfive Brands Global Holding Inc. | $10.00M | $10.00M | Other | FL | [EDGAR](https://www.sec.gov/Archives/edgar/data/2014531/000201453126000004/xslFormDX01/primary_doc.xml) |
 | 2026-12-16 | Klothea Bio, Inc. | $9.92M | $58.92M | Other Health Care | FL | [EDGAR](https://www.sec.gov/Archives/edgar/data/2042705/000204270526000008/xslFormDX01/primary_doc.xml) |

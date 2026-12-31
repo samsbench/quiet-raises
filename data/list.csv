@@ -1,4 +1,10 @@
 file_date,company,amount_sold_usd,offering_total_usd,industry,state,sec_filing_url,news_checked_utc
+2026-12-17,Hello Soju Inc.,5000000,5000000,Other,CA,https://www.sec.gov/Archives/edgar/data/2041443/000119312526501066/xslFormDX01/primary_doc.xml,2026-12-31
+2026-12-17,"DealerCopilot.ai, Inc.",4999279,5149240,Other Technology,SC,https://www.sec.gov/Archives/edgar/data/2170244/000217024426000001/xslFormDX01/primary_doc.xml,2026-12-31
+2026-12-17,Table Labs Inc.,4874994,7274980,Other,NY,https://www.sec.gov/Archives/edgar/data/2157174/000123191926001734/xslFormDX01/primary_doc.xml,2026-12-31
+2026-12-17,Nowcasting.ai Inc.,4500000,4500000,Computers,CA,https://www.sec.gov/Archives/edgar/data/2075652/000207565226000001/xslFormDX01/primary_doc.xml,2026-12-31
+2026-12-17,Trulogik Inc.,2250000,3500000,Other Technology,MD,https://www.sec.gov/Archives/edgar/data/2170440/000217044026000001/xslFormDX01/primary_doc.xml,2026-12-31
+2026-12-17,"Power Elements, Inc.",2000002,10500000,Other,TX,https://www.sec.gov/Archives/edgar/data/2163246/000216324626000002/xslFormDX01/primary_doc.xml,2026-12-31
 2026-12-16,M ARTHUR GENSLER JR & ASSOCIATES INC,11799079,11799079,Other,CA,https://www.sec.gov/Archives/edgar/data/821182/000082118226000001/xslFormDX01/primary_doc.xml,2026-12-30
 2026-12-16,Petfive Brands Global Holding Inc.,9999636,9999636,Other,FL,https://www.sec.gov/Archives/edgar/data/2014531/000201453126000004/xslFormDX01/primary_doc.xml,2026-12-30
 2026-12-16,"Klothea Bio, Inc.",9921809,58921796,Other Health Care,FL,https://www.sec.gov/Archives/edgar/data/2042705/000204270526000008/xslFormDX01/primary_doc.xml,2026-12-30
