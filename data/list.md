@@ -1,11 +1,16 @@
 # Quiet Raises: US Form D filings with no funding news yet
 
-Updated 2026-12-31 (UTC). Filings from 2026-12-04 to 2026-12-17, 66 companies. Published 14 days after the filing date.
+Updated 2027-01-01 (UTC). Filings from 2026-12-04 to 2026-12-18, 71 companies. Published 14 days after the filing date.
 
 Source: SEC EDGAR Form D filings (public record). "No funding news" means an automated Google News search for the company's filed name found no funding headline on the check date. It can miss announcements made under a brand name. Not investment advice. Not affiliated with the SEC.
 
 | Filed | Company (as filed) | Sold | Offering | Industry | State | SEC filing |
 |---|---|---:|---:|---|---|---|
+| 2026-12-18 | Mundane Systems, Inc. | $11.04M | $11.13M | Other Technology | CA | [EDGAR](https://www.sec.gov/Archives/edgar/data/2171043/000217104326000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-18 | Ace Cam, Inc. | $5.55M | $5.55M | Other Technology | CA | [EDGAR](https://www.sec.gov/Archives/edgar/data/1944046/000194404626000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-18 | Wheelhouse Associates, Inc. | $2.55M | $3.75M | Other | PA | [EDGAR](https://www.sec.gov/Archives/edgar/data/2166089/000216608926000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-18 | Dash 2 Dynamics, Inc. | $1.48M | $3.70M | Other Technology | VA | [EDGAR](https://www.sec.gov/Archives/edgar/data/2170238/000217023826000001/xslFormDX01/primary_doc.xml) |
+| 2026-12-18 | Nomad Therapeutics LLC | $1.00M | $1.05M | Other Health Care | WA | [EDGAR](https://www.sec.gov/Archives/edgar/data/2171097/000217109726000001/xslFormDX01/primary_doc.xml) |
 | 2026-12-17 | Hello Soju Inc. | $5.00M | $5.00M | Other | CA | [EDGAR](https://www.sec.gov/Archives/edgar/data/2041443/000119312526501066/xslFormDX01/primary_doc.xml) |
 | 2026-12-17 | DealerCopilot.ai, Inc. | $5.00M | $5.15M | Other Technology | SC | [EDGAR](https://www.sec.gov/Archives/edgar/data/2170244/000217024426000001/xslFormDX01/primary_doc.xml) |
 | 2026-12-17 | Table Labs Inc. | $4.87M | $7.27M | Other | NY | [EDGAR](https://www.sec.gov/Archives/edgar/data/2157174/000123191926001734/xslFormDX01/primary_doc.xml) |
